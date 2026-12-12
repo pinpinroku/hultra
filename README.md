@@ -63,7 +63,7 @@ This will automatically install the binary in ~/.cargo/bin, so you can use it im
 
 ```bash
 nix run github:pinpinroku/hultra -- --help
-nix run  github:pinpinroku/hultra -- list
+nix run github:pinpinroku/hultra -- list
 ```
 
 #### Add to your profile
