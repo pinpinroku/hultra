@@ -217,7 +217,7 @@ $ hultra generate-completion bash | sudo tee /usr/share/bash-completion/completi
 ```bash
 # Create a directory for completions if it doesn't exist
 $ mkdir -p ~/.zfunc
-$ my_app completion zsh > ~/.zfunc/_my_app
+$ hultra generate-completion zsh > ~/.zfunc/_hultra
 
 # Add the following to your .zshrc:
 fpath+=~/.zfunc
