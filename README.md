@@ -180,12 +180,12 @@ Get the mod file URL in GameBanana:
 You can also use various download URLs of GameBanana mirrors.
 
 Allowed patterns:
-- `https://celestemodupdater.0x0a.de/banana-mirror/\<id\>.zip`
-- `https://celeste.weg.fan/api/v2/download/gamebanana-files/\<id\>`
-- `https://banana-mirror-mods.celestemods.com/\<id\>.zip`
-- `https://library.risingsunlight.dev/celeste/mods/\<id\>.zip`
-- `https://gamebanana.com/mmdl/\<id\>`
-- `https://gamebanana.com/mods/download/\<gbid\>#FileInfo_\<id\>`
+- `https://celestemodupdater.0x0a.de/banana-mirror/<id>.zip`
+- `https://celeste.weg.fan/api/v2/download/gamebanana-files/<id>`
+- `https://banana-mirror-mods.celestemods.com/<id>.zip`
+- `https://library.risingsunlight.dev/celeste/mods/<id>.zip`
+- `https://gamebanana.com/mmdl/<id>`
+- `https://gamebanana.com/mods/download/<gbid>#FileInfo_<id>`
 
 You can get mirror URLs in [Banana Mirror Browser](https://maddie480.ovh/celeste/banana-mirror-browser) maintained by `maddie480`. Click the `Download` button, then in the pop-up that appears, right-click the `Download` button and copy the link.
 
@@ -205,7 +205,7 @@ hultra everest list [OPTIONS]
 
 - Install Everest
 ```bash
-hultra everest install [OPTIONS] \<VERSION\>
+hultra everest install [OPTIONS] <VERSION>
 ```
 
 - Update Everest
@@ -216,8 +216,8 @@ hultra everest update [OPTIONS]
 ### Examples
 
 - Install Everest for the first time
-Listing available versions first, then install it using database mirror option for faster fetching.
 ```bash
+# Listing available versions first, then install it using database mirror option for faster fetching.
 # NOTE: Details are only available for `dev` builds.
 > hultra everest list -m
 BRANCH     VERSION  COMMIT     DATE                 DETAILS
