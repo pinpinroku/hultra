@@ -10,6 +10,7 @@ A command-line installer and updater for Celeste mods on Linux.
 - [Prerequisites](#prerequisites)
 - [Installation](#installation)
 - [Usage](#usage)
+- [Everest Management](#everest-management)
 - [Shell Completions](#shell-completions)
 - [Global Options](#global-options)
 - [Download Options](#download-options)
@@ -29,6 +30,7 @@ A command-line installer and updater for Celeste mods on Linux.
 - **Blazingly Fast Update**: Update your installed mods more faster than in-game update.
 - **Install Mods by URL**: Copy & paste the download URL to install the mod. All missing dependencies are resolved automatically.
 - **Asynchronous Downloads**: Experience reduced total download times, lower memory usage, and faster checksum verifications for a smoother experience.
+- **Everest Management**: Install or update Everest directly from the terminal.
 
 ---
 
@@ -36,7 +38,7 @@ A command-line installer and updater for Celeste mods on Linux.
 
 - Linux is running
 - Celeste is installed on Steam
-- Everest is installed
+- Everest is installed (or you can install it using this tool)
 
 ---
 
@@ -188,6 +190,65 @@ Allowed patterns:
 You can get mirror URLs in [Banana Mirror Browser](https://maddie480.ovh/celeste/banana-mirror-browser) maintained by `maddie480`. Click the `Download` button, then in the pop-up that appears, right-click the `Download` button and copy the link.
 
 > You can also specify a mix of multiple mirror URLs (domains). However, downloads will be prioritized according to the mirror specified by the `--mirror-priority` option. Regardless of which URL is used, all URLs are converted to the priority 1 URL before the download is executed.
+
+## Everest Management
+
+- Show Help
+```bash
+hultra everest --help
+```
+
+- List available Everest versions
+```bash
+hultra everest list [OPTIONS]
+```
+
+- Install Everest
+```bash
+hultra everest install [OPTIONS] \<VERSION\>
+```
+
+- Update Everest
+```bash
+hultra everest update [OPTIONS]
+```
+
+### Examples
+
+- Install Everest for the first time
+Listing available versions first, then install it using database mirror option for faster fetching.
+```bash
+# NOTE: Details are only available for `dev` builds.
+> hultra everest list -m
+BRANCH     VERSION  COMMIT     DATE                 DETAILS
+--------------------------------------------------------------------------------
+dev        6746     23f5236    2026-12-06 08:02:15  [SilverDorian46] Implement `onlyX` for Lookout (#1197)
+           6737     2f3e194    2026-12-03 06:35:25  [microlith57] make RegisterSidToTypeConnection public; and attribute stuff (#1182)
+           6732     dfd6915    2026-12-02 01:20:39  [oatmealine] Fix an EntityData NRE in HexColor when Values == null
+beta       6724     4c09050    2026-11-28 20:21:46  -
+           6698     667adf2    2026-11-14 19:55:24  -
+           6664     cac41cc    2026-10-31 21:38:11  -
+stable     6722     667adf2    2026-11-28 20:15:21  -
+           6696     254c5d9    2026-11-14 19:44:52  -
+           6662     322fb9e    2026-10-31 21:28:30  -
+
+# Install the latest stable version (or any other version you like).
+> hultra everest install -m 6722
+# Downloading Everest (ZIP file) from the source will take about 1 to 2 minutes depending on your environment.
+# Then it starts installing while showing detailed logs of what it is doing.
+
+# You can check your current installed version after successful installation.
+> hultra everest version
+6722
+```
+
+- Daily update check for Everest
+```bash
+> hultra everest update -m
+
+# Combined with mods update
+> hultra everest update -m && hultra update -m
+```
 
 ## Shell Completions
 
