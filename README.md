@@ -61,6 +61,9 @@ This will automatically install the binary in ~/.cargo/bin, so you can use it im
 
 ### Using Nix
 
+> [!NOTE]
+> Nix support is provided on a best-effort basis. While automated checks are running, maintainers do not actively maintain or manually update `flake.nix` and `flake.lock`, and cannot guarantee against Nix-specific issues. Contributions and PRs to keep the Nix setup up to date are welcome!
+
 #### Try without installing
 
 ```bash
