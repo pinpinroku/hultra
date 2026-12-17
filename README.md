@@ -36,7 +36,7 @@ A command-line installer and updater for Celeste mods on Linux.
 
 ## Prerequisites
 
-- Linux is running
+- Linux (`x86_64`) is running
 - Celeste is installed on Steam
 - Everest is installed (or you can install it using this tool)
 
@@ -44,20 +44,25 @@ A command-line installer and updater for Celeste mods on Linux.
 
 ## Installation
 
-Just download the binary from the [release](https://github.com/pinpinroku/hultra/releases) page.
+1. Download the latest binary from the [release](https://github.com/pinpinroku/hultra/releases) page.
+2. Make it executable and move it to a directory in your `PATH`:
+```bash
+chmod +x hultra
+mv hultra ~/.local/bin/
+```
 
-Once downloaded, give it execution permissions by running `chmod u+x hultra`. Then, move it to `~/.local/bin` (or another directory of your choice). Finally, add that directory to your PATH if it isn't already included.
-
-> The pre-build binary might not work for some users, then try another methods described below.
+> [!NOTE]
+> * Prebuilt binaries are compiled in a modern Linux environment (around `glibc 2.44`). They may fail to start with a `GLIBC` version error on older distributions or LTS releases.
+> * ARM64 and 32-bit architectures are not directly supported by the prebuilt binaries. Please build from source or try it via Nix on those environments.
 
 ### Using cargo
 
-If you have rust installed on your machine, just run following command:
+Ensure you have Rust (`rustc` and `cargo`) installed, then run:
 ```bash
 cargo install --locked --git https://github.com/pinpinroku/hultra
 ```
 
-This will automatically install the binary in ~/.cargo/bin, so you can use it immediately without hustle.
+This will automatically install the binary in `~/.cargo/bin/`, so you can use it immediately without hustle.
 
 ### Using Nix
 
