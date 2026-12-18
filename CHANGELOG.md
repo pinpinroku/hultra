@@ -1,51 +1,96 @@
 # CHANGELOG
 
-Changes for `v5.0.0`.
+All notable changes to this project will be documented in this file.
 
-## BREAKING CHANGES
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-* `--directory` option now specify the game installation directory instead of Mods directory. Use `./Celeste/` instead of `./Celeste/Mods/` from this version.
+## [Unreleased]
 
-Changes from `v3.x` to `v4`.
+## [6.3.4] - 2026-12-11
 
-## BREAKING CHANGES
+### Added
 
-* The repository name becomes `hultra` from `everest-mod-cli`. It should indicate more explicit that this tool does not actually related to `Everest`. The new name feels more unique and easy to type!
-* The `LICENSE` of this project changed to `GPLv3` from `MIT`
-* The `install` command now accepts multiple URLs at once. No need to install mods one by one
-* The `update` command now automatically updates all mods. No need to add `--install` option
-* Option tweaks:`-d, --directory` now global, you can use it before or after subcommands
-* Short form of `--mirror-priority` now changed to `-p` instead of `-m`
-* New option `-m, --use-api-mirror` is introduced. Now we can use mirror for prior database fetching
-* File hash caching is implemented. It will be saved to `~/.local/state/hultra/checksum.cache` once it hashed
-* New option `--log-file PATH` is introduced. The log file is not created by default anymore
-* `-v, --verbose` flag is gone. When you specify the path with `--log-file`, it will be logged in DEBUG mode
-* The log strategy is changed. Any logs will not be logged by default. If you want to see the verbose log, you should choose one of these ways; 1: set RUST_LOG environment variable in the terminal, 2: use `--log-file PATH` flag
+- Add Nix flake to support the Nix installation by [@gorkareplay].
 
-## Changed
+## [6.2.4] - 2026-11-01
 
-* (internal): Upgrade `reqwest` to v0.13.1 which introduces breaking changes to TLS backend. Now we can use rustls by default without modifying it manually
-* Remove `anyhow` from every modules, restrict its usage in main and test cases
-* Add custom error types for every modules using `thiserror` instead of simple errors using `anyhow` for more robust error handling
-* Extern crate `mirror-list` now integrates in main source directly: `./src/mirrorlist.rs`
-* (rename): Extern crate `zip-search` now renamed to `zip-finder` for clarity
+### Security
 
-## Fixed
+- Update some dependencies to fix known security vulnerabilities.
 
-* Duplicate downloads for the mod which have `everest.yml` instead of `.yaml`. Now `everest.yml` can be parsed as well as `everest.yaml`
+## [6.2.3] - 2026-11-01
 
-## Added
+### Fixed
 
-* Implement a spinning indicator for prior database fetching
-* Add more logs and refine them to get information what actually we need
-* Implement `fmt::Display` for installed mod instead of manual formatting in main function
+- Fix install and update failures caused by external API changes by updating response parsing to handle the removed `GameBananaFileId` YAML key.
 
-## Improved
+## [6.2.2] - 2026-10-25
 
-* (zip): Improve file finding strategy in ZIP archive. Significantly lowers memory usage and improve finding speed
-* Hash calculation now only runs when actually it is required instead of using `OnceCell`
-* Calculated hash will be cached, so update command completes more faster than before
+### Added
 
-## Foot Notes
+- Add new mirror URL `RisingSunLight` located in France.
+- Support installation from mirror URLs.
 
-We are going to focus on the features that install and update mods from now. So we do not introduce or implement new features that manages local mods. We may create another project to manage mods like dependency resolving or orphan findings.
+## [6.0.0] - 2026-10-20
+
+### Changed
+
+- **Breaking:** `install` expects the file URL instead of the page URL.
+  ```bash
+  # before
+  hultra install https://gamebanana.com/mods/718100
+
+  # after
+  hultra install https://gamebanana.com/mods/download/718100#FileInfo_1824962
+  ```
+
+### Added
+
+- Add `everest` subcommand to install/update `Everest`.
+- Add shell completions for bash, fish and zsh.
+
+## [5.0.0] - 2026-03-23
+
+### Changed
+
+- **Breaking:** `--directory` expects the game installation root directory instead of the `Mods` subdirectory.
+
+## [4.0.0] - 2026-02-13
+
+### Added
+
+- Add `-m, --use-api-mirror` option to support using a mirror during initial database fetching.
+- Add `--log-file PATH` option to write `DEBUG` logs to a specified file.
+- Cache file hashes to `~/.local/state/hultra/checksum.cache`.
+
+### Changed
+
+- **Breaking:** Change the repository name from `everest-mod-cli` to `hultra`.
+- **Breaking:** Change the project license from `MIT` to `GPLv3`.
+- **Breaking:** Change the short form of `--mirror-priority` from `-m` to `-p`.
+- **Breaking:** Update all mods by default in `update`, removing the need for `--install`.
+- **Breaking:** Make `-d, --directory` global, so it works before or after subcommands.
+- **Breaking:** Disable log output by default; use `RUST_LOG` or `--log-file PATH` to view detailed logs.
+- Allow `install` to accept multiple URLs at once instead of one by one.
+- Speed up file lookup in ZIP archives and reduce memory usage.
+- Skip hash calculation when not needed.
+- Reuse cached hashes to speed up `update`.
+
+### Fixed
+
+- Support `everest.yml` alongside `everest.yaml` when parsing mod metadata, fixing missed detection, skipped updates, and duplicate downloads.
+
+### Removed
+
+- **Breaking:** Remove `-v, --verbose` flag.
+
+[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.4...HEAD
+[6.3.3]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
+[6.2.4]: https://github.com/pinpinroku/hultra/compare/v6.2.3...v6.2.4
+[6.2.3]: https://github.com/pinpinroku/hultra/compare/v6.2.2...v6.2.3
+[6.2.2]: https://github.com/pinpinroku/hultra/compare/v6.0.0...v6.2.2
+[6.0.0]: https://github.com/pinpinroku/hultra/compare/v5.0.0...v6.0.0
+[5.0.0]: https://github.com/pinpinroku/hultra/compare/v4.0.0...v5.0.0
+[4.0.0]: https://github.com/pinpinroku/hultra/compare/v3.0.0...v4.0.0
+[@gorkareplay]: https://github.com/gorkareplay
