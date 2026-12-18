@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.4] - 2026-12-11
+
+### Added
+
+- Add Nix flake to support the Nix installation by [@gorkareplay].
+
+## [6.2.4] - 2026-11-01
+
+### Security
+
+- Update some dependencies to fix known security vulnerabilities.
+
+## [6.2.3] - 2026-11-01
+
+### Fixed
+
+- Fix install and update failures caused by external API changes by updating response parsing to handle the removed `GameBananaFileId` YAML key.
+
+## [6.2.2] - 2026-10-25
+
+### Added
+
+- Add new mirror URL `RisingSunLight` located in France.
+- Support installation from mirror URLs.
+
 ## [6.0.0] - 2026-10-20
 
 ### Changed
@@ -59,3 +84,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Removed
 
 - **Breaking:** Remove `-v, --verbose` flag.
+
+[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.4...HEAD
+[6.3.3]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
+[6.2.4]: https://github.com/pinpinroku/hultra/compare/v6.2.3...v6.2.4
+[6.2.3]: https://github.com/pinpinroku/hultra/compare/v6.2.2...v6.2.3
+[6.2.2]: https://github.com/pinpinroku/hultra/compare/v6.0.0...v6.2.2
+[6.0.0]: https://github.com/pinpinroku/hultra/compare/v5.0.0...v6.0.0
+[5.0.0]: https://github.com/pinpinroku/hultra/compare/v4.0.0...v5.0.0
+[4.0.0]: https://github.com/pinpinroku/hultra/compare/v3.0.0...v4.0.0
+[@gorkareplay]: https://github.com/gorkareplay
