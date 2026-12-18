@@ -7,6 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.0.0] - 2026-10-20
+
+### Changed
+
+- **Breaking:** `install` expects the file URL instead of the page URL.
+  ```bash
+  # before
+  hultra install https://gamebanana.com/mods/718100
+
+  # after
+  hultra install https://gamebanana.com/mods/download/718100#FileInfo_1824962
+  ```
+
+### Added
+
+- Add `everest` subcommand to install/update `Everest`.
+- Add shell completions for bash, fish and zsh.
+
 ## [5.0.0] - 2026-03-23
 
 ### Changed
