@@ -12,14 +12,9 @@ use crate::{
     log::anonymize,
 };
 
-/// Scans installed mods.
+/// Scans locally installed mods.
 #[instrument(skip_all, fields(mods_dir = %anonymize(mods_dir)))]
 pub fn scan_mods(mods_dir: &Path) -> io::Result<Vec<LocalMod>> {
-    resolve_mods(mods_dir)
-}
-
-/// Resolves locally installed mods.
-fn resolve_mods(mods_dir: &Path) -> io::Result<Vec<LocalMod>> {
     let files = collect_mod_zips(mods_dir)?;
     let mods = files
         .into_par_iter()
