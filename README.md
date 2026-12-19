@@ -25,14 +25,12 @@ A command-line installer and updater for Celeste mods on Linux.
 
 ## Features
 
-- **Seamless Mod Management**: Easily manage mods directly from the terminal.
-- **Comprehensive Mod Listing**: View all installed mods along with their names and versions at a glance.
-- **Blazingly Fast Update**: Update your installed mods more faster than in-game update.
-- **Install Mods by URL**: Copy & paste the download URL to install the mod. All missing dependencies are resolved automatically.
-- **Asynchronous Downloads**: Experience reduced total download times, lower memory usage, and faster checksum verifications for a smoother experience.
-- **Everest Management**: Install or update Everest directly from the terminal.
-
----
+- 🖥️ Manage mods without launching the game.
+- 📋 Check installed mods and versions at a glance.
+- ⚡ Update faster than the in-game updater.
+- 🔗 Install from a URL with automatic dependencies.
+- 📦 Download multiple mods in parallel with low RAM and fast checks.
+- 🏔️ Install or update Everest from the CLI.
 
 ## Prerequisites
 
