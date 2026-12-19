@@ -25,7 +25,7 @@ pub async fn run(args: DownloadOption, config: &AppConfig) -> anyhow::Result<()>
     let source = LocalUpdaterBlacklistSource::new(&mods_dir);
     let ublist = blacklist::fetch(&source)?;
 
-    local_mods.apply_blacklist(&ublist)?;
+    local_mods.apply_blacklist(&ublist);
 
     if local_mods.is_empty() {
         println!("All mods are blacklisted")

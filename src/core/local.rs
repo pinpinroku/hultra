@@ -174,15 +174,15 @@ impl ModFileSource for LocalModFileSource {
 }
 
 pub trait LocalModExt {
-    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) -> io::Result<()>;
+    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist);
 }
 
 impl LocalModExt for Vec<LocalMod> {
-    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) -> io::Result<()> {
+    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) {
         let initial_count = self.len();
 
         if ublist.filenames().is_empty() {
-            return Ok(());
+            return;
         }
 
         self.retain(|local_mod| !local_mod.file().is_blacklisted(ublist));
@@ -191,7 +191,5 @@ impl LocalModExt for Vec<LocalMod> {
         if ignored_count > 0 {
             info!("{} mods were ignored due to blacklist", ignored_count)
         }
-
-        Ok(())
     }
 }
