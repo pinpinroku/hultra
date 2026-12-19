@@ -137,52 +137,31 @@ impl ModIdentityService for MockFileSystemService {
     }
 }
 
-/// A service for discovering mod files within a directory.
-trait ModFileSource {
-    /// Returns a list of valid mod files.
-    fn fetch_all(&self) -> io::Result<Vec<ModFile>>;
-}
-
-/// A standard implementation of [`ModFileSource`] that interacts with the local file system.
-#[derive(Debug)]
-struct LocalModFileSource {
-    mods_dir: PathBuf,
-}
-
-impl LocalModFileSource {
-    fn new(mods_dir: impl Into<PathBuf>) -> Self {
-        Self {
-            mods_dir: mods_dir.into(),
-        }
-    }
-}
-
-impl ModFileSource for LocalModFileSource {
-    fn fetch_all(&self) -> io::Result<Vec<ModFile>> {
-        let found_paths = fs::read_dir(&self.mods_dir)?
-            .flatten()
-            .filter(|e| {
-                e.file_type().is_ok_and(|ft| ft.is_file())
-                    && e.path()
-                        .extension()
-                        .is_some_and(|ext| ext.eq_ignore_ascii_case("zip"))
-            })
-            .map(|e| ModFile::from(e.path()))
-            .collect();
-        Ok(found_paths)
-    }
+/// Discovers valid ZIP files in mods directory.
+fn collect_mod_zips(mods_dir: &Path) -> io::Result<Vec<ModFile>> {
+    let found_paths = fs::read_dir(mods_dir)?
+        .flatten()
+        .filter(|e| {
+            e.file_type().is_ok_and(|ft| ft.is_file())
+                && e.path()
+                    .extension()
+                    .is_some_and(|ext| ext.eq_ignore_ascii_case("zip"))
+        })
+        .map(|e| ModFile::from(e.path()))
+        .collect();
+    Ok(found_paths)
 }
 
 pub trait LocalModExt {
-    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) -> io::Result<()>;
+    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist);
 }
 
 impl LocalModExt for Vec<LocalMod> {
-    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) -> io::Result<()> {
+    fn apply_blacklist(&mut self, ublist: &UpdaterBlacklist) {
         let initial_count = self.len();
 
         if ublist.filenames().is_empty() {
-            return Ok(());
+            return;
         }
 
         self.retain(|local_mod| !local_mod.file().is_blacklisted(ublist));
@@ -191,7 +170,5 @@ impl LocalModExt for Vec<LocalMod> {
         if ignored_count > 0 {
             info!("{} mods were ignored due to blacklist", ignored_count)
         }
-
-        Ok(())
     }
 }

@@ -71,17 +71,8 @@ pub enum MetadataReadError {
     Parse(#[from] ManifestParseError),
 }
 
-pub trait MetadataReader {
-    fn read_metadata(&self, path: &Path) -> Result<Manifest, MetadataReadError>;
-}
-
-#[derive(Debug, Clone)]
-pub(super) struct LocalMetadataReader;
-
-impl MetadataReader for LocalMetadataReader {
-    fn read_metadata(&self, path: &Path) -> Result<Manifest, MetadataReadError> {
-        let bytes = zip_finder::extract_file_from_zip(path, b"everest.yaml", Some(b"everest.yml"))?;
-        let manifest = bytes.try_into()?;
-        Ok(manifest)
-    }
+pub fn read_manifest(path: &Path) -> Result<Manifest, MetadataReadError> {
+    let bytes = zip_finder::extract_file_from_zip(path, b"everest.yaml", Some(b"everest.yml"))?;
+    let manifest = bytes.try_into()?;
+    Ok(manifest)
 }
