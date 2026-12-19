@@ -10,12 +10,16 @@ updates:
     directory: "/" # Location of package manifests
     schedule:
       interval: "weekly"
+    commit-message:
+      prefix: "👷 "
 
   # Enable version updates for cargo
   - package-ecosystem: "cargo"
     directory: "/"
     schedule:
       interval: "daily"
+    commit-message:
+      prefix: "⬆️ "
 
   # Enable version updates for the Nix flake
   - package-ecosystem: "nix"
