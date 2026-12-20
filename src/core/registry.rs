@@ -1,7 +1,7 @@
 use std::collections::{HashMap, HashSet};
 
 use serde::Deserialize;
-use tracing::debug;
+use tracing::{debug, warn};
 
 use crate::core::{
     LocalMod,
@@ -97,9 +97,19 @@ impl EverestUpdateYaml {
                 })?;
                 let inode = service
                     .fetch_id(m.file().path())
-                    .inspect_err(|e| debug!(?e, "failed to fetch inode for {}", m.name()))
+                    .inspect_err(|err| {
+                        warn!(
+                            ?err,
+                            path = %m.file().path().display(),
+                            "failed to fetch inode from path",
+                        )
+                    })
                     .ok()?;
-                let task = UpdateContext::new(m.version(), inode, n, e).ok()?;
+                let task = UpdateContext::new(m.version(), inode, n, e)
+                    .inspect_err(
+                        |err| warn!(?err, mod_name = %m.name(), "failed to build UpdateContext"),
+                    )
+                    .ok()?;
                 Some(task)
             })
             .collect()
