@@ -193,7 +193,7 @@ Allowed patterns:
 - `https://gamebanana.com/mmdl/<id>`
 - `https://gamebanana.com/mods/download/<gbid>#FileInfo_<id>`
 
-You can get mirror URLs in [Banana Mirror Browser](https://maddie480.ovh/celeste/banana-mirror-browser) maintained by `maddie480`. Click the `Download` button, then in the pop-up that appears, right-click the `Download` button and copy the link.
+You can get mirror URLs in [Mod Browser](https://maddie480.ovh/celeste/mod-browser) maintained by `maddie480`. Click the `Download` button, then in the pop-up that appears, right-click the `Download` button and copy the link.
 
 > You can also specify a mix of multiple mirror URLs (domains). However, downloads will be prioritized according to the mirror specified by the `--mirror-priority` option. Regardless of which URL is used, all URLs are converted to the priority 1 URL before the download is executed.
 
