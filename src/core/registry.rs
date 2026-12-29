@@ -44,8 +44,15 @@ impl Entry {
     pub fn checksums(&self) -> &[String] {
         &self.checksums
     }
-    pub fn mirror_name(&self) -> u32 {
-        self.mirror_name.parse::<u32>().unwrap()
+    pub fn mirror_name(&self) -> &str {
+        &self.mirror_name
+    }
+    /// Extract numeric ID from the MirrorName.
+    pub fn extract_numeric_id(&self) -> Option<u32> {
+        self.mirror_name
+            .split(|c: char| !c.is_ascii_digit())
+            .filter(|s| !s.is_empty())
+            .find_map(|s| s.parse::<u32>().ok())
     }
 }
 
@@ -57,7 +64,7 @@ impl EverestUpdateYaml {
     pub fn get_names_by_ids(&self, ids: &HashSet<u32>) -> HashSet<String> {
         self.entries
             .iter()
-            .filter(|(_, e)| ids.contains(&e.mirror_name()))
+            .filter(|(_, e)| e.extract_numeric_id().is_some_and(|id| ids.contains(&id)))
             .map(|(n, _)| n.to_owned())
             .collect()
     }
@@ -158,7 +165,10 @@ BreezeContestAudio:
         let mods = registry.entries;
         let target = mods.get("puppyposting");
         assert!(target.is_some_and(|mod_info| {
-            mod_info.mirror_name() == 1520739 && mod_info.mirror_name == "1520739"
+            mod_info
+                .extract_numeric_id()
+                .is_some_and(|id| id == 1520739)
+                && mod_info.mirror_name == "1520739"
         }));
     }
 
