@@ -53,13 +53,24 @@ pub struct UpdateContext {
     checksums: Checksums,
 }
 
+#[derive(Debug, thiserror::Error)]
+pub enum UpdateContextCreationError {
+    #[error("malformed mirror name: {0}")]
+    MalformedMirrorName(String),
+    #[error(transparent)]
+    ParseChecksumError(#[from] ParseChecksumError),
+}
+
 impl UpdateContext {
     pub fn new(
         current_version: &str,
         inode: u64,
         name: String,
         entry: Entry,
-    ) -> Result<Self, ParseChecksumError> {
+    ) -> Result<Self, UpdateContextCreationError> {
+        let mirror_name = entry.extract_numeric_id().map_err(|_| {
+            UpdateContextCreationError::MalformedMirrorName(entry.mirror_name().to_string())
+        })?;
         let checksums = entry
             .checksums()
             .iter()
@@ -71,7 +82,7 @@ impl UpdateContext {
             available_version: entry.version().to_string(),
             inode,
             name,
-            mirror_name: entry.mirror_name().to_string(),
+            mirror_name: mirror_name.to_string(),
             size: entry.file_size(),
             checksums,
         })
