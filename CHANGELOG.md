@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.3.5] - 2026-12-30
+
+### Fixed
+
+- Fix a crash caused by malformed mirror name entries and `ParseIntError` by [@pinpinroku] in [#281].
+
 ## [6.3.4] - 2026-12-11
 
 ### Added
@@ -85,7 +91,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** Remove `-v, --verbose` flag.
 
-[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.4...HEAD
+[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.5...HEAD
+[6.3.5]: https://github.com/pinpinroku/hultra/compare/v6.3.4...v6.3.5
 [6.3.3]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
 [6.2.4]: https://github.com/pinpinroku/hultra/compare/v6.2.3...v6.2.4
 [6.2.3]: https://github.com/pinpinroku/hultra/compare/v6.2.2...v6.2.3
@@ -94,3 +101,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 [5.0.0]: https://github.com/pinpinroku/hultra/compare/v4.0.0...v5.0.0
 [4.0.0]: https://github.com/pinpinroku/hultra/compare/v3.0.0...v4.0.0
 [@gorkareplay]: https://github.com/gorkareplay
+[@pinpinroku]: https://github.com/pinpinroku
+[#281]: https://github.com/pinpinroku/hultra/pull/281
