@@ -83,6 +83,8 @@ impl DownloadFile {
 
 #[derive(Debug, thiserror::Error)]
 pub enum ParseDownloadFileError {
+    #[error("malformed mirror name: {0}")]
+    MalformedMirrorName(String),
     #[error(transparent)]
     Name(#[from] ParseNameError),
     #[error(transparent)]
@@ -109,7 +111,9 @@ impl TryFrom<(String, Entry)> for DownloadFile {
     type Error = ParseDownloadFileError;
 
     fn try_from((name, entry): (String, Entry)) -> Result<Self, Self::Error> {
-        let mirror_name = entry.mirror_name();
+        let mirror_name = entry.extract_numeric_id().map_err(|_| {
+            ParseDownloadFileError::MalformedMirrorName(entry.mirror_name().to_string())
+        })?;
         let name = FileStem::from_str(&name)?;
         let checksums = entry
             .checksums()
