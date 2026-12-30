@@ -93,7 +93,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.5...HEAD
 [6.3.5]: https://github.com/pinpinroku/hultra/compare/v6.3.4...v6.3.5
-[6.3.3]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
+[6.3.4]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
 [6.2.4]: https://github.com/pinpinroku/hultra/compare/v6.2.3...v6.2.4
 [6.2.3]: https://github.com/pinpinroku/hultra/compare/v6.2.2...v6.2.3
 [6.2.2]: https://github.com/pinpinroku/hultra/compare/v6.0.0...v6.2.2
