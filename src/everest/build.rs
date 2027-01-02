@@ -53,6 +53,11 @@ pub enum Branch {
         author: String,
         description: String,
     },
+    #[serde(rename = "dev-1.5")]
+    Dev1_5 {
+        author: String,
+        description: String,
+    },
     Beta,
     #[default]
     Stable,
@@ -64,6 +69,7 @@ impl Branch {
             Branch::Dev { .. } => "dev",
             Branch::Beta => "beta",
             Branch::Stable => "stable",
+            Branch::Dev1_5 { .. } => "dev-1.5",
         }
     }
 }
@@ -74,6 +80,7 @@ impl fmt::Display for Branch {
             Branch::Dev { .. } => write!(f, "dev"),
             Branch::Beta => write!(f, "beta"),
             Branch::Stable => write!(f, "stable"),
+            Branch::Dev1_5 { .. } => write!(f, "dev-1.5"),
         }
     }
 }

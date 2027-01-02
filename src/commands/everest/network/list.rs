@@ -37,7 +37,7 @@ fn print_builds(builds: &[EverestBuild], n: u8) {
     );
     println!("{}", "-".repeat(80));
 
-    for branch_name in ["dev", "beta", "stable"] {
+    for branch_name in ["dev-1.5", "dev", "beta", "stable"] {
         if let Some(builds_for_branch) = groups.remove(branch_name) {
             for (i, build) in builds_for_branch.into_iter().enumerate() {
                 let branch_ptr = if i == 0 { branch_name } else { "" };
@@ -50,6 +50,10 @@ fn print_builds(builds: &[EverestBuild], n: u8) {
 
                 let details = match &build.branch {
                     Branch::Dev {
+                        author,
+                        description,
+                    }
+                    | Branch::Dev1_5 {
                         author,
                         description,
                     } => {
