@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [6.4.0] - 2027-01-02
+
+### Added
+
+- ✨ Add new build `dev-1.5` for Everest.
+
 ## [6.3.5] - 2026-12-30
 
 ### Fixed
@@ -91,7 +97,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **Breaking:** Remove `-v, --verbose` flag.
 
-[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.3.5...HEAD
+[Unreleased]: https://github.com/pinpinroku/hultra/compare/v6.4.0...HEAD
+[6.4.0]: https://github.com/pinpinroku/hultra/compare/v6.3.5...v6.4.0
 [6.3.5]: https://github.com/pinpinroku/hultra/compare/v6.3.4...v6.3.5
 [6.3.4]: https://github.com/pinpinroku/hultra/compare/v6.2.4...v6.3.4
 [6.2.4]: https://github.com/pinpinroku/hultra/compare/v6.2.3...v6.2.4
